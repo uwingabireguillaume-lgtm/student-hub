@@ -1,0 +1,48 @@
+### Works with the "REST Client" extension in VS Code (or paste the URLs into Postman)
+
+### Health check
+GET http://localhost:8080/api/health
+
+### Create a student
+POST http://localhost:8080/api/students
+Content-Type: application/json
+
+{
+  "fullName": "Alice Uwase",
+  "email": "alice.uwase@example.com",
+  "registrationNumber": "UNILAK-2023-001",
+  "faculty": "Applied Sciences",
+  "department": "Software Engineering",
+  "yearOfStudy": 4
+}
+
+### List students (page 0, 10 per page)
+GET http://localhost:8080/api/students
+
+### Search + filter + sort
+GET http://localhost:8080/api/students?q=alice&faculty=Applied Sciences&page=0&size=5&sortBy=fullName&direction=asc
+
+### Get one student
+GET http://localhost:8080/api/students/1
+
+### Update a student
+PUT http://localhost:8080/api/students/1
+Content-Type: application/json
+
+{
+  "fullName": "Alice Uwase",
+  "email": "alice.uwase@example.com",
+  "registrationNumber": "UNILAK-2023-001",
+  "faculty": "Applied Sciences",
+  "department": "Information Technology",
+  "yearOfStudy": 4
+}
+
+### Delete a student
+DELETE http://localhost:8080/api/students/1
+
+### Validation error example (expect 400 with fieldErrors)
+POST http://localhost:8080/api/students
+Content-Type: application/json
+
+{ "fullName": "", "email": "not-an-email", "registrationNumber": "" }
